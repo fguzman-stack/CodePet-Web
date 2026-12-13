@@ -5,14 +5,13 @@ Web dedicada de CodePet, preparada para publicarse en GitHub Pages.
 ## Incluye
 
 - Landing responsive y página de privacidad.
-- Selector de idioma ES/EN, tema claro/oscuro y navegación móvil.
-- SVG originales reutilizados desde `CodePet/docs/assets/` y capturas de la app.
+- Portada en español e inglés. Blanco, Oscuro y Pocket Pixel, con preferencias locales.
+- Consola ilustrada: la cruceta recorre las cinco evoluciones originales de `ProgrammerCatArt.kt`; B alimenta, A juega y Codey responde al toque.
+- Reto interactivo y galería de 20 vistas en celular y tablet (`CodePet/docs/temas`, convertidas a WebP). La demo no altera las partidas.
+- Tipografías Outfit y Press Start 2P con sus licencias OFL en `assets/`.
 - Workflow `.github/workflows/pages.yml` para despliegue automático.
 
-## Publicación
+## Desarrollo y publicación
 
-1. Crea un repositorio de GitHub para esta carpeta, por ejemplo `CodePet-Web`.
-2. Sube el contenido a la rama `main`.
-3. En **Settings → Pages**, selecciona **GitHub Actions**.
-
-El sitio usa rutas relativas y quedará disponible en `https://<usuario>.github.io/CodePet-Web/`.
+Sitio estático sin dependencias. Ejecuta `python -m http.server 8187` desde la raíz.
+Al subir cambios a `main`, GitHub Actions despliega https://fguzman-stack.github.io/CodePet-Web/.

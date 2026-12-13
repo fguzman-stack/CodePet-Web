@@ -1,223 +1,123 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="pixel">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070c12">
-  <meta name="description" content="CodePet: aprende a programar mientras cuidas a Codey, tu mascota programadora local-first en Android.">
-  <title>CodePet · Aprende código. Cuida a Codey.</title>
-  <!-- Favicon de la pestaña (intacto y mejorado) -->
-  <link rel="icon" href="assets/codey-logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#eae3ff">
+  <title>CodePet · Aprende a programar con Codey</title>
+  <meta name="description" content="Aprende a programar con retos cortos, gana Bytes y cuida a Codey, tu gato virtual. Gratis para Android, sin cuenta y sin conexión.">
+  <link rel="canonical" href="https://fguzman-stack.github.io/CodePet-Web/">
+  <link rel="icon" href="assets/kit.svg">
+  <link rel="preload" as="font" type="font/ttf" href="assets/Outfit.ttf" crossorigin>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <!-- Barra de progreso interactiva del scrollbar -->
-  <div class="scroll-progress-bar" id="scrollProgress"></div>
-  <div class="bg-mesh-overlay"></div>
-
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="CodePet, inicio">
-      <img src="assets/codey-logo.svg" alt="CodePet Logo">
-      <span>Code<span>Pet</span></span>
-    </a>
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="#como-funciona" data-i18n="navHow">Cómo funciona</a>
-      <a href="#funciones" data-i18n="navFeatures">Funciones</a>
-      <a href="#stats" data-i18n="navStats">Estadísticas</a>
-      <a href="#capturas" data-i18n="navScreens">Capturas</a>
-      <a href="#contacto" data-i18n="contact">Contacto</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-button" id="languageToggle" type="button" aria-label="Cambiar idioma">ES</button>
-      <button class="icon-button" id="themeToggle" type="button" aria-label="Cambiar tema">☼</button>
-      <button class="menu-button" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">ANDROID · APRENDE OFFLINE</span></p>
-        <h1 data-i18n="heroTitle">Aprende a programar.<br><em>Cuida a Codey.</em></h1>
-        <p class="hero-lead" data-i18n="heroLead">Una mascota virtual que convierte cada reto de código, sesión de foco y pequeño progreso en una aventura que quieres continuar.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://codepet-code-tamagotchi.en.uptodown.com/android" data-i18n="download">Descargar en Uptodown →</a>
-          <a class="button button-ghost" href="#capturas" data-i18n="navScreens">Ver capturas</a>
+<body id="top">
+  <a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
+  <div class="sky">
+    <header class="wrap bar">
+      <a href="#top" class="brand" translate="no"><img src="assets/kit.svg" width="47" height="39" alt="">CodePet</a>
+      <nav id="nav">
+        <a href="#como-funciona" data-en="How it works">Cómo funciona</a>
+        <a href="#capturas" data-en="Screenshots">Capturas</a>
+        <a href="#preguntas" data-en="FAQ">Preguntas</a>
+      </nav>
+      <div class="options">
+        <div class="themes"></div>
+        <button class="lang" aria-label="Switch to English" type="button">ES</button>
+        <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap hero">
+      <div class="pitch">
+        <h1><span data-en="Learn to">Aprende a</span><br><span data-en="code with">programar</span><br><em data-en="Codey.">con Codey.</em> <img width="54" height="50" src="assets/heart.svg" alt=""></h1>
+        <p data-en="Solve coding challenges, earn Bytes and raise your own virtual cat. As you learn, Codey grows.">Resuelve retos de código, gana Bytes y cuida a tu gato virtual. Mientras tú aprendes, Codey evoluciona.</p>
+        <div class="actions">
+          <a class="button" href="https://codepet-code-tamagotchi.en.uptodown.com/android">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-en="Download for Android">Descargar para Android</span>
+          </a>
         </div>
-        <div class="hero-meta">
-          <span>✓ Android 7+</span>
-          <span>✓ 100% local-first</span>
-          <span>✓ MIT License</span>
-          <span data-i18n="adsNotice">Banners en Inicio y Tienda</span>
-        </div>
+        <div class="facts" id="stats"><span data-en="Free">Gratis</span><span data-en="No account">Sin cuenta</span><span data-en="Works offline">Funciona sin conexión</span></div>
       </div>
-      <div class="hero-art reveal reveal-delay">
-        <img src="assets/codey-hero.svg" alt="Codey, gato programador frente a su laptop en un universo terminal" fetchpriority="high">
-      </div>
-    </section>
-
-    <!-- Circuit Separator -->
-    <div class="circuit-separator" aria-hidden="true">
-      <img src="assets/circuit-divider.svg" alt="">
-    </div>
-
-    <!-- Ticker Track -->
-    <section class="ticker" aria-label="Características">
-      <div class="ticker-track">
-        <span>STUDY <b>✦</b> POMODORO</span>
-        <span>SOLVE <b>✦</b> 117+ RETOS</span>
-        <span>EARN <b>✦</b> XP &amp; BYTES</span>
-        <span>CARE <b>✦</b> FEED CODEY</span>
-        <span>EVOLVE <b>✦</b> LEVEL UP</span>
-        <span>STUDY <b>✦</b> POMODORO</span>
-        <span>SOLVE <b>✦</b> 117+ RETOS</span>
-        <span>EARN <b>✦</b> XP &amp; BYTES</span>
-        <span>CARE <b>✦</b> FEED CODEY</span>
-        <span>EVOLVE <b>✦</b> LEVEL UP</span>
-      </div>
-    </section>
-
-    <!-- How It Works (Loop) -->
-    <section class="section-shell intro" id="como-funciona">
-      <div class="section-heading reveal">
-        <p class="eyebrow" data-i18n="loopEyebrow">EL CICLO CODEPET</p>
-        <h2 data-i18n="loopTitle">Cada línea de código<br><em>alimenta algo.</em></h2>
-        <p data-i18n="loopLead">Estudia con Pomodoro, resuelve retos, gana XP y Bytes, y usa tus recompensas para mantener a Codey sano, descansado y evolucionando.</p>
-      </div>
-      <div class="reveal reveal-delay">
-        <img class="loop-art" src="assets/readme/loop.svg" alt="Ciclo de estudiar, resolver, ganar, cuidar y desbloquear" loading="lazy">
-      </div>
-    </section>
-
-    <!-- Circuit Separator -->
-    <div class="circuit-separator" aria-hidden="true">
-      <img src="assets/circuit-divider.svg" alt="">
-    </div>
-
-    <!-- Features Section -->
-    <section class="section-shell" id="funciones">
-      <div class="section-heading compact reveal">
-        <p class="eyebrow" data-i18n="featuresEyebrow">HECHO PARA SEGUIR AVANZANDO</p>
-        <h2 data-i18n="featuresTitle">Más que una app de retos.</h2>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-card-wrapper reveal">
-          <img class="feature-card" src="assets/readme/card-pet-care.svg" alt="Cuidado de Codey" loading="lazy">
-        </div>
-        <div class="feature-card-wrapper reveal reveal-delay">
-          <img class="feature-card" src="assets/readme/card-learn.svg" alt="Aprende programando" loading="lazy">
-        </div>
-        <div class="feature-card-wrapper reveal">
-          <img class="feature-card" src="assets/readme/card-focus.svg" alt="Foco y recompensas" loading="lazy">
-        </div>
-        <div class="feature-card-wrapper reveal reveal-delay">
-          <img class="feature-card" src="assets/readme/card-android.svg" alt="Sistemas Android nativos" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- Circuit Separator -->
-    <div class="circuit-separator" aria-hidden="true">
-      <img src="assets/circuit-divider.svg" alt="">
-    </div>
-
-    <!-- Stats & Telemetry Section -->
-    <section class="section-shell stats-section" id="stats">
-      <div class="stats-copy reveal">
-        <p class="eyebrow" data-i18n="statsEyebrow">TU PROGRESO, EN TUS MANOS</p>
-        <h2 data-i18n="statsTitle">Sin cuentas.<br><em>Progreso local.</em></h2>
-        <p data-i18n="statsLead">Tus datos viven en tu dispositivo. CodePet está construida con Kotlin, Jetpack Compose, Room y DataStore para que aprender sea también sentir que el progreso es tuyo.</p>
-      </div>
-      <div class="reveal reveal-delay">
-        <img class="stats-art" src="assets/readme/stats-panel.svg" alt="Estadísticas de CodePet" loading="lazy">
-      </div>
-    </section>
-
-    <!-- Circuit Separator -->
-    <div class="circuit-separator" aria-hidden="true">
-      <img src="assets/circuit-divider.svg" alt="">
-    </div>
-
-    <!-- Screenshots Showcase (Preserving and displaying all 7 captures) -->
-    <section class="section-shell screenshots" id="capturas">
-      <div class="section-heading compact reveal">
-        <p class="eyebrow" data-i18n="screensEyebrow">DENTRO DE CODEPET</p>
-        <h2 data-i18n="screensTitle">Tu pequeño laboratorio<br><em>de aprendizaje.</em></h2>
-        <p data-i18n="screensLead">Explora las pantallas reales de la aplicación funcionando en Android con Jetpack Compose y diseño interactivo.</p>
-      </div>
-
-      <!-- Primera Fila de Capturas Principales -->
-      <div class="screenshot-rail">
-        <figure class="shot reveal">
-          <img src="assets/screenshots/captura_1.jpeg" alt="Inicio y cuidados de Codey" loading="lazy">
-          <figcaption><b>01</b><span data-i18n="shot1">Inicio y cuidados</span></figcaption>
-        </figure>
-        <figure class="shot reveal reveal-delay">
-          <img src="assets/screenshots/captura_2.jpeg" alt="Retos de programación interactivos" loading="lazy">
-          <figcaption><b>02</b><span data-i18n="shot2">Retos de código</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/screenshots/captura_3.jpeg" alt="Revisión de respuestas y explicaciones" loading="lazy">
-          <figcaption><b>03</b><span data-i18n="shot5">Revisión de código</span></figcaption>
-        </figure>
-        <figure class="shot reveal reveal-delay">
-          <img src="assets/screenshots/captura_4.jpeg" alt="Catálogo de lenguajes y temas" loading="lazy">
-          <figcaption><b>04</b><span data-i18n="shot6">Catálogo de lenguajes</span></figcaption>
-        </figure>
-      </div>
-
-      <!-- Segunda Fila de Capturas -->
-      <div class="gallery-extra">
-        <figure class="shot reveal">
-          <img src="assets/screenshots/captura_5.jpeg" alt="Modo foco Pomodoro" loading="lazy">
-          <figcaption><b>05</b><span data-i18n="shot3">Modo foco</span></figcaption>
-        </figure>
-        <figure class="shot reveal reveal-delay">
-          <img src="assets/screenshots/captura_6.jpeg" alt="Tienda y vestuario de Codey" loading="lazy">
-          <figcaption><b>06</b><span data-i18n="shot4">Tienda y vestuario</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/screenshots/captura_7.jpeg" alt="Panel de logros y estadísticas del usuario" loading="lazy">
-          <figcaption><b>07</b><span data-i18n="shot7">Logros y evolución</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Contact & Community Panel -->
-    <section class="download-panel section-shell" id="contacto">
-      <div class="download-inner reveal">
-        <img src="assets/codey-footer.svg" alt="Codey saludando alegremente" loading="lazy">
-        <div>
-          <p class="eyebrow" data-i18n="downloadEyebrow">CONECTA CON CODEPET</p>
-          <h2 data-i18n="downloadTitle">Tu próximo commit<br><em>le dará de comer.</em></h2>
-          <p data-i18n="downloadLead">CodePet convierte tus sesiones de código en una rutina que se siente viva. Si tienes dudas, sugerencias o consultas, ponte en contacto con nosotros.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="mailto:familiazv2016@gmail.com">
-              <span>✉</span> <span data-i18n="contact">Contacto</span>
-            </a>
-            <a class="button button-ghost" href="#top">
-              <span>↑</span> <span data-i18n="backToTop">Volver arriba</span>
-            </a>
+      <div class="play">
+        <img src="assets/spark.svg" class="spark s1" alt="" width="45" height="45">
+        <img src="assets/spark.svg" class="spark s2" alt="" width="22" height="22">
+        <img src="assets/spark.svg" class="spark s3" alt="" width="32" height="32">
+        <div class="console">
+          <div class="label" translate="no"><i></i>CodePet<b></b></div>
+          <div class="bezel">
+            <div class="lcd">
+              <div class="hud"><span id="level">LV.10</span><span class="hearts"></span></div>
+              <button class="cat" aria-label="Acariciar a Codey" data-label="Pet Codey"><img src="assets/codey-2.svg" width="360" height="420" fetchpriority="high" alt="Codey"></button>
+              <output aria-live="polite"></output>
+            </div>
+            <div class="progress">XP <i></i></div>
+          </div>
+          <div class="pad">
+            <button id="evolve" aria-label="Cambiar evolución" data-label="Change evolution"><span></span></button>
+            <div class="speaker" aria-hidden="true"></div>
+            <button id="feed" aria-label="Dar de comer" data-label="Feed Codey">B</button>
+            <button id="jump" aria-label="Jugar con Codey" data-label="Play with Codey">A</button>
           </div>
         </div>
+        <div class="hint"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M45 27Q11 30 7 4m-5 12L7 3l11 9"/></svg><span data-en="Try the buttons!">¡Prueba los botones!</span></div>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <img src="assets/codey-logo.svg" alt="CodePet Logo">
-      <strong>Code<span>Pet</span></strong>
-      <small data-i18n="footerTag">Aprende código. Cuida a Codey.</small>
+    </main>
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <section id="como-funciona" class="wrap learn">
+    <div id="funciones">
+      <h2 data-en="Your first challenge">Tu primer reto</h2>
+      <p data-en="A snack for Codey costs 5 Bytes. You have 3 and earn 2 more. Can you buy it? Try this bit of Python.">La merienda de Codey cuesta 5 Bytes. Tienes 3 y ganas 2 más. ¿Te alcanza? Pruébalo con este ejemplo en Python.</p>
+      <p data-en="In the app, solve challenges, review code and use the Pomodoro timer. Earn Bytes to buy outfits, food and furniture for Codey.">En la app puedes resolver retos, revisar código y estudiar con el temporizador Pomodoro. Con tus Bytes compras ropa, comida y muebles para Codey.</p>
     </div>
-    <div class="footer-links">
-      <a href="privacy.html" data-i18n="privacy">Privacidad</a>
-      <a href="mailto:familiazv2016@gmail.com" data-i18n="contact">Contacto</a>
+    <div class="quiz">
+      <div class="file"><i></i><span translate="no">merienda.py</span></div>
+      <pre translate="no"><code>saldo = <b>3</b> + <b>2</b>
+<strong>if</strong> saldo &gt;= <b>5</b>:
+    print(<span>"Miau!"</span>)
+<strong>else</strong>:
+    print(<span>"..."</span>)</code></pre>
+      <div class="answer">
+        <b data-en="What does it print?">¿Qué imprime?</b>
+        <div><button>Miau!</button><button>...</button><button>5</button></div>
+        <p role="status"></p>
+      </div>
     </div>
-    <p class="copyright">© 2026 Francisco Guzmán · CodePet · Open Source (MIT)</p>
-  </footer>
-
-  <script src="script.js"></script>
+  </section>
+  <section class="album" id="capturas">
+    <div class="wrap">
+      <div class="album-head">
+        <h2 data-en="Codey’s homes">Los hogares de Codey</h2>
+        <div class="device"><button aria-pressed="true" data-en="Phone">Celular</button><button aria-pressed="false" data-en="Tablet">Tablet</button></div>
+      </div>
+      <p data-en="Explore the themes you can unlock in the app. Tap a screenshot to enlarge it.">Explora los temas que puedes desbloquear en la app. Toca una captura para ampliarla.</p>
+      <div class="strip"></div>
+      <div class="scroll"><button data-label="Scroll left" aria-label="Desplazar a la izquierda">←</button><button data-label="Scroll right" aria-label="Desplazar a la derecha">→</button></div>
+    </div>
+  </section>
+  <dialog aria-labelledby="name">
+    <div class="toolbar"><b id="name"></b><button aria-label="Cerrar" data-label="Close">×</button></div>
+    <img width="411" height="891" alt="">
+    <div class="toolbar"><button aria-label="Anterior" data-label="Previous">←</button><span></span><button aria-label="Siguiente" data-label="Next">→</button></div>
+  </dialog>
+  <section id="preguntas" class="wrap faq">
+    <div><h2 data-en="Questions?">¿Tienes dudas?</h2><a href="mailto:familiazv2016@gmail.com" data-en="Contact the developer">Escribe al desarrollador</a></div>
+    <div>
+      <details><summary data-en="Can I start from scratch?">¿Puedo empezar desde cero?</summary><p data-en="Yes. Choose your experience level and the topics you want to practice. Start with short exercises and move on to code reviews and special challenges.">Sí. Elige tu nivel de experiencia y los temas que quieres practicar. Empieza por ejercicios cortos y pasa a revisiones de código y retos especiales.</p></details>
+      <details><summary data-en="Do I need an internet connection?">¿Necesito conexión a internet?</summary><p data-en="You can learn and care for Codey offline. Your progress stays on your device. Downloads, update checks and ads need a connection.">Puedes estudiar y cuidar de Codey sin conexión. Tu progreso se guarda en tu dispositivo. Las descargas, la consulta de actualizaciones y los anuncios sí necesitan internet.</p></details>
+      <details><summary data-en="Is CodePet free?">¿CodePet es gratis?</summary><p data-en="Yes. Bytes are earned in the app. In version 3.3.2 only adults who opt in can receive non-personalized banners. Declining does not limit any features.">Sí. Los Bytes se ganan dentro de la app. En la versión 3.3.2 solo los adultos que acepten podrán ver banners no personalizados. Rechazarlos no limita ninguna función.</p></details>
+      <details><summary data-en="Where can I install it?">¿Dónde puedo instalarla?</summary><p data-en="Download the APK from Uptodown for phones and tablets running Android 7.0 or later. CodePet is available in Spanish and English.">Descarga el APK desde Uptodown para celulares y tablets con Android 7.0 o posterior. CodePet está disponible en español e inglés.</p></details>
+    </div>
+  </section>
+  <footer id="contacto"><div class="wrap">
+    <a href="#top" class="brand" translate="no"><img src="assets/kit.svg" width="47" height="39" alt="">CodePet</a>
+    <a href="privacy.html" data-en="Privacy">Privacidad</a>
+    <a href="mailto:familiazv2016@gmail.com" data-en="Contact">Contacto</a>
+    <a href="https://codepet-code-tamagotchi.en.uptodown.com/android" data-en="Download on Uptodown ↗">Descargar en Uptodown ↗</a>
+  </div></footer>
 </body>
 </html>

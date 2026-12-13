@@ -1,179 +1,164 @@
-const translations = {
-  es: {
-    navHow: 'Cómo funciona',
-    navFeatures: 'Funciones',
-    navStats: 'Estadísticas',
-    navScreens: 'Capturas',
-    navInstall: 'Instalar',
-    eyebrow: 'ANDROID · APRENDE OFFLINE',
-    heroTitle: 'Aprende a programar.<br><em>Cuida a Codey.</em>',
-    heroLead: 'Una mascota virtual que convierte cada reto de código, sesión de foco y pequeño progreso en una aventura que quieres continuar.',
-    download: 'Descargar APK',
-    discover: 'Descubrir CodePet →',
-    loopEyebrow: 'EL CICLO CODEPET',
-    loopTitle: 'Cada línea de código<br><em>alimenta algo.</em>',
-    loopLead: 'Estudia con Pomodoro, resuelve retos, gana XP y Bytes, y usa tus recompensas para mantener a Codey sano, descansado y evolucionando.',
-    featuresEyebrow: 'HECHO PARA SEGUIR AVANZANDO',
-    featuresTitle: 'Más que una app de retos.',
-    statsEyebrow: 'TU PROGRESO, EN TUS MANOS',
-    download: 'Descargar en Uptodown →',
-    adsNotice: 'Banners en Inicio y Tienda',
-    statsTitle: 'Sin cuentas.<br><em>Progreso local.</em>',
-    statsLead: 'Tus datos viven en tu dispositivo. CodePet está construida con Kotlin, Jetpack Compose, Room y DataStore para que aprender sea también sentir que el progreso es tuyo.',
-    screensEyebrow: 'DENTRO DE CODEPET',
-    screensTitle: 'Tu pequeño laboratorio<br><em>de aprendizaje.</em>',
-    screensLead: 'Explora las pantallas reales de la aplicación funcionando en Android con Jetpack Compose y diseño interactivo.',
-    shot1: 'Inicio y cuidados',
-    shot2: 'Retos de código',
-    shot3: 'Modo foco Pomodoro',
-    shot4: 'Tienda y vestuario',
-    shot5: 'Revisión de código',
-    shot6: 'Catálogo de lenguajes',
-    shot7: 'Logros y evolución',
-    downloadEyebrow: 'CONECTA CON CODEPET',
-    downloadTitle: 'Tu próximo commit<br><em>le dará de comer.</em>',
-    downloadLead: 'CodePet convierte tus sesiones de código en una rutina que se siente viva. Si tienes dudas, sugerencias o consultas, ponte en contacto con nosotros.',
-    footerTag: 'Aprende código. Cuida a Codey.',
-    privacy: 'Privacidad',
-    contact: 'Contacto',
-    backToTop: 'Volver arriba'
-  },
-  en: {
-    navHow: 'How it works',
-    navFeatures: 'Features',
-    navStats: 'Statistics',
-    navScreens: 'Screenshots',
-    eyebrow: 'ANDROID · LEARN OFFLINE',
-    heroTitle: 'Learn to code.<br><em>Raise Codey.</em>',
-    heroLead: 'A virtual pet that turns every coding challenge, focus session and small win into an adventure you want to continue.',
-    discover: 'Discover CodePet →',
-    loopEyebrow: 'THE CODEPET LOOP',
-    loopTitle: 'Every line of code<br><em>feeds something.</em>',
-    loopLead: 'Study with Pomodoro, solve challenges, earn XP and Bytes, then use your rewards to keep Codey healthy, rested and evolving.',
-    featuresEyebrow: 'BUILT TO KEEP YOU MOVING',
-    featuresTitle: 'More than a challenge app.',
-    statsEyebrow: 'YOUR PROGRESS, YOURS',
-    download: 'Download on Uptodown →',
-    adsNotice: 'Banners on Home and Shop',
-    statsTitle: 'No accounts.<br><em>Local progress.</em>',
-    statsLead: 'Your data stays on your device. CodePet is built with Kotlin, Jetpack Compose, Room and DataStore so learning also feels like progress you own.',
-    screensEyebrow: 'INSIDE CODEPET',
-    screensTitle: 'Your little learning<br><em>laboratory.</em>',
-    screensLead: 'Explore real app screens running on Android with Jetpack Compose and interactive UI.',
-    shot1: 'Home and care',
-    shot2: 'Coding challenges',
-    shot3: 'Focus Pomodoro mode',
-    shot4: 'Shop and wardrobe',
-    shot5: 'Code review',
-    shot6: 'Language catalog',
-    shot7: 'Achievements & evolution',
-    downloadEyebrow: 'CONNECT WITH CODEPET',
-    downloadTitle: 'Your next commit<br><em>will feed him.</em>',
-    downloadLead: 'CodePet turns your coding sessions into a routine that feels alive. For questions, suggestions, or inquiries, feel free to reach out.',
-    footerTag: 'Learn code. Raise Codey.',
-    privacy: 'Privacy',
-    contact: 'Contact',
-    backToTop: 'Back to top'
+const $ = selector => document.querySelector(selector)
+const $$ = selector => [...document.querySelectorAll(selector)]
+const page = document.documentElement
+const icons = {
+  white: ['Blanco','White','<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],
+  dark: ['Oscuro','Dark','<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>'],
+  pixel: ['Pocket Pixel','Pocket Pixel','<path d="M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.1m2.5-2h.1"/>']
+}
+$('.themes').setAttribute('role','group')
+for (const [mode, [es,en,path]] of Object.entries(icons)) {
+  const key = document.createElement('button')
+  key.dataset.mode = mode
+  key.dataset.label = en
+  key.setAttribute('aria-label',es)
+  key.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24">${path}</svg>`
+  key.onclick = () => { setTheme(mode); preferences.save('theme',mode) }
+  $('.themes').append(key)
+}
+setTheme(page.dataset.theme)
+$('.themes').setAttribute('aria-label','Tema')
+
+if ($('.hero')) initHome()
+
+function initHome() {
+  let english = preferences.read('lang') === 'en'
+  const tr = (es,en) => english ? en : es
+  const menu = $('.menu')
+  function toggleMenu(open) {
+    $('#nav').classList.toggle('open',open)
+    menu.setAttribute('aria-expanded',open)
+    if (open) $('#nav a').focus({preventScroll:true})
   }
-};
+  menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true')
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false) })
+  document.addEventListener('focusin', e => {
+    if (!e.target.closest('.bar') && $('#nav').classList.contains('open')) toggleMenu(false)
+  })
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#nav').classList.contains('open')) {
+      toggleMenu(false)
+      menu.focus()
+    }
+  })
 
-let currentLang = localStorage.getItem('codepet-lang') || 'es';
-
-function setLanguage(next) {
-  currentLang = next;
-  localStorage.setItem('codepet-lang', currentLang);
-  document.documentElement.lang = currentLang;
-  
-  const langBtn = document.getElementById('languageToggle');
-  if (langBtn) {
-    langBtn.textContent = currentLang.toUpperCase();
+  // The demo never writes pet progress or rewards to the Android app.
+  let stage = 2, xp = 65, clearMessage
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  function react(message, move) {
+    $('output').textContent = message
+    clearTimeout(clearMessage)
+    clearMessage = setTimeout(() => $('output').textContent = '', 2000)
+    xp = (xp + 10) % 100 || 100
+    $('.progress').style.setProperty('--xp', xp + '%')
+    if (!reduced.matches) $('.cat img').animate({transform:['none',move,'none']}, {duration:420,easing:'ease-out'})
   }
-  
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.dataset.i18n;
-    const value = translations[currentLang]?.[key];
-    if (value) {
-      el.innerHTML = value;
-    }
-  });
+  $('.cat').onclick = () => react('Purrr… ♥','rotate(-6deg) scale(1.06)')
+  $('#feed').onclick = () => react(tr('¡Ñam!','Yum!'),'scale(.91)')
+  $('#jump').onclick = () => react('+10 XP','translateY(-12%)')
+  $('#evolve').onclick = () => {
+    stage = (stage + 1) % 5
+    $('.cat img').src = `assets/codey-${stage}.svg`
+    $('#level').textContent = 'LV.' + [1,5,10,25,50][stage]
+    react(tr('Etapa ','Stage ') + (stage+1) + '/5','scale(.8)')
+  }
+  let choice
+  function feedback() {
+    $('.answer p').textContent = choice === undefined ? '' : choice === 0 ?
+      tr('¡Correcto! El saldo es 5. Codey tiene su merienda.','Correct! The balance is 5. Codey gets a snack.') :
+      tr('Prueba otra vez. El símbolo >= significa «mayor o igual que».','Try again. The >= symbol means “greater than or equal to”.')
+  }
+  const answers = $$('.answer button')
+  answers.forEach((button,i) => button.onclick = () => {
+    choice = i
+    answers.forEach(b => b.setAttribute('aria-pressed',b===button))
+    feedback()
+  })
+
+  const themes = [
+    ['pocket','Pocket Pixel'],['forest','Ruta del bosque','Forest Trail'],['tea','Jardín de té','Tea Garden'],
+    ['arcade','Arcade Club'],['ocean','Burbuja azul','Blue Bubble'],['desktop','Mini OS'],['egg','Huevo pop','Pop Egg'],
+    ['sakura','Sakura'],['tv','Canal Codey','Codey TV'],['night','Buenas noches','Good Night'],
+    ['matrix','Matrix Green'],['volcanic','Volcánico','Volcanic'],['aurora','Aurora'],['galaxy','Galáctico','Galactic'],
+    ['minimal','Minimalista','Minimalist'],['neon','Neón','Neon'],['nocturne','Nocturno','Nocturne'],
+    ['classic','Clásico claro','Classic Light'],['dark','Clásico oscuro','Classic Dark'],['astral','Carta astral','Astral Card']
+  ]
+  const strip = $('.strip'), dialog = $('dialog')
+  const devices = $$('.device button')
+  const [left,right] = $$('.scroll button')
+  const [close,prev,next] = $$('dialog button')
+  let tablet = new URLSearchParams(location.search).get('device') === 'tablet'
+  let active = 0
+  function updateArrows() {
+    left.disabled = strip.scrollLeft < 2
+    right.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2
+  }
+  function picture(i) {
+    active = (i+themes.length) % themes.length
+    const item = strip.children[active]
+    $('#name').textContent = item.textContent
+    $('dialog img').src = item.firstChild.src
+    $('dialog img').alt = item.textContent
+    $('dialog span').textContent = `${active+1} / ${themes.length}`
+    if (!dialog.open) dialog.showModal()
+  }
+  function renderStrip(){
+    strip.classList.toggle('tablet',tablet)
+    devices.forEach((b,i)=> b.setAttribute('aria-pressed', Boolean(i)===tablet))
+    strip.replaceChildren(...themes.map(([key,es,en],i)=>{
+      const button = document.createElement('button')
+      const img = new Image(tablet ? 533 : 411,tablet ? 853 : 891)
+      img.alt = ''
+      img.loading = 'lazy'
+      img.src = `assets/themes/${tablet?'tablet':'celular'}-${key}.webp`
+      button.append(img,tr(es,en||es))
+      button.onclick = () => picture(i)
+      return button
+    }))
+    updateArrows()
+  }
+  strip.onscroll = updateArrows
+  window.addEventListener('resize',updateArrows)
+  left.onclick = () => strip.scrollBy({left:-strip.clientWidth*.86,behavior:reduced.matches?'instant':'smooth'})
+  right.onclick = () => strip.scrollBy({left:strip.clientWidth*.86,behavior:reduced.matches?'instant':'smooth'})
+  devices.forEach((button,i) => button.onclick = () => {
+    tablet = Boolean(i)
+    const url = new URL(location.href)
+    url.searchParams.set('device', tablet?'tablet':'phone')
+    history.replaceState(null,'',url)
+    renderStrip()
+  })
+  close.onclick = () => dialog.close()
+  prev.onclick = () => picture(active-1)
+  next.onclick = () => picture(active+1)
+  dialog.onkeydown = e => {
+    if(e.key==='ArrowRight') next.click()
+    if(e.key==='ArrowLeft') prev.click()
+  }
+  dialog.onclick = e => { if(e.target===dialog) dialog.close() }
+
+  function translate(){
+    page.lang = tr('es','en')
+    document.title = tr('CodePet · Aprende a programar con Codey','CodePet · Learn to code with Codey')
+    $('.lang').textContent = page.lang.toUpperCase()
+    $('.lang').setAttribute('aria-label',tr('Switch to English','Cambiar a español'))
+    $('.themes').setAttribute('aria-label',tr('Tema','Theme'))
+    menu.setAttribute('aria-label',tr('Menú','Menu'))
+    $$('[data-en]').forEach(el => {
+      el.dataset.es ??= el.textContent
+      el.textContent = tr(el.dataset.es,el.dataset.en)
+    })
+    $$('[data-label]').forEach(el => {
+      el.dataset.original ??= el.getAttribute('aria-label')
+      el.setAttribute('aria-label',tr(el.dataset.original,el.dataset.label))
+    })
+    feedback()
+    renderStrip()
+  }
+  $('.lang').onclick = () => {
+    english = !english
+    translate()
+    preferences.save('lang',page.lang)
+  }
+  translate()
 }
-
-// Language toggle
-const langToggle = document.getElementById('languageToggle');
-if (langToggle) {
-  langToggle.addEventListener('click', () => {
-    setLanguage(currentLang === 'es' ? 'en' : 'es');
-  });
-}
-
-// Mobile menu toggle
-const menuToggle = document.getElementById('menuToggle');
-const nav = document.querySelector('.nav');
-if (menuToggle && nav) {
-  menuToggle.addEventListener('click', (e) => {
-    const open = nav.classList.toggle('open');
-    e.currentTarget.setAttribute('aria-expanded', String(open));
-  });
-
-  document.querySelectorAll('.nav a').forEach((a) => {
-    a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-}
-
-// Dark/Light theme toggle
-const savedTheme = localStorage.getItem('codepet-theme');
-if (savedTheme === 'light') {
-  document.documentElement.dataset.theme = 'light';
-}
-
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const isLight = document.documentElement.dataset.theme === 'light';
-    const nextTheme = isLight ? '' : 'light';
-    if (nextTheme) {
-      document.documentElement.dataset.theme = nextTheme;
-    } else {
-      delete document.documentElement.dataset.theme;
-    }
-    localStorage.setItem('codepet-theme', isLight ? 'dark' : 'light');
-    themeToggle.textContent = isLight ? '☼' : '☾';
-  });
-  
-  // Set initial icon
-  themeToggle.textContent = (document.documentElement.dataset.theme === 'light') ? '☾' : '☼';
-}
-
-// Scroll progress bar indicator linked with decorated scrollbar
-function updateScrollProgress() {
-  const progressBar = document.getElementById('scrollProgress');
-  if (!progressBar) return;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-  progressBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
-}
-
-window.addEventListener('scroll', updateScrollProgress, { passive: true });
-window.addEventListener('resize', updateScrollProgress);
-
-// Intersection Observer for smooth reveal animations
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-// Initialize
-setLanguage(currentLang);
-updateScrollProgress();
