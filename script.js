@@ -1,6 +1,9 @@
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
 const page = document.documentElement
+const english = page.lang === 'en'
+const tr = (es,en) => english ? en : es
+$('.lang').addEventListener('click', () => preferences.save('lang',tr('en','es')))
 const icons = {
   white: ['Blanco','White','<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'],
   dark: ['Oscuro','Dark','<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>'],
@@ -11,20 +14,19 @@ for (const [mode, [es,en,path]] of Object.entries(icons)) {
   const key = document.createElement('button')
   key.dataset.mode = mode
   key.dataset.label = en
-  key.setAttribute('aria-label',es)
+  key.setAttribute('aria-label',tr(es,en))
   key.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24">${path}</svg>`
   key.onclick = () => { setTheme(mode); preferences.save('theme',mode) }
   $('.themes').append(key)
 }
 setTheme(page.dataset.theme)
-$('.themes').setAttribute('aria-label','Tema')
+$('.themes').setAttribute('aria-label',tr('Tema','Theme'))
 
 if ($('.hero')) initHome()
 
 function initHome() {
-  let english = preferences.read('lang') === 'en'
-  const tr = (es,en) => english ? en : es
   const menu = $('.menu')
+  menu.setAttribute('aria-label',tr('Menú','Menu'))
   function toggleMenu(open) {
     $('#nav').classList.toggle('open',open)
     menu.setAttribute('aria-expanded',open)
@@ -58,7 +60,7 @@ function initHome() {
   $('#jump').onclick = () => react('+10 XP','translateY(-12%)')
   $('#evolve').onclick = () => {
     stage = (stage + 1) % 5
-    $('.cat img').src = `assets/codey-${stage}.svg`
+    $('.cat img').src = `/assets/codey-${stage}.svg`
     $('#level').textContent = 'LV.' + [1,5,10,25,50][stage]
     react(tr('Etapa ','Stage ') + (stage+1) + '/5','scale(.8)')
   }
@@ -110,7 +112,7 @@ function initHome() {
       const img = new Image(tablet ? 533 : 411,tablet ? 853 : 891)
       img.alt = ''
       img.loading = 'lazy'
-      img.src = `assets/themes/${tablet?'tablet':'celular'}-${key}.webp`
+      img.src = `/assets/themes/${tablet?'tablet':'celular'}-${key}.webp`
       button.append(img,tr(es,en||es))
       button.onclick = () => picture(i)
       return button
@@ -137,28 +139,5 @@ function initHome() {
   }
   dialog.onclick = e => { if(e.target===dialog) dialog.close() }
 
-  function translate(){
-    page.lang = tr('es','en')
-    document.title = tr('CodePet · Aprende a programar con Codey','CodePet · Learn to code with Codey')
-    $('.lang').textContent = page.lang.toUpperCase()
-    $('.lang').setAttribute('aria-label',tr('Switch to English','Cambiar a español'))
-    $('.themes').setAttribute('aria-label',tr('Tema','Theme'))
-    menu.setAttribute('aria-label',tr('Menú','Menu'))
-    $$('[data-en]').forEach(el => {
-      el.dataset.es ??= el.textContent
-      el.textContent = tr(el.dataset.es,el.dataset.en)
-    })
-    $$('[data-label]').forEach(el => {
-      el.dataset.original ??= el.getAttribute('aria-label')
-      el.setAttribute('aria-label',tr(el.dataset.original,el.dataset.label))
-    })
-    feedback()
-    renderStrip()
-  }
-  $('.lang').onclick = () => {
-    english = !english
-    translate()
-    preferences.save('lang',page.lang)
-  }
-  translate()
+  renderStrip()
 }
