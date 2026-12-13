@@ -90,7 +90,7 @@ function render(kind,lang) {
 }
 
 mkdirSync('dist',{recursive:true})
-for (const file of ['styles.css','theme.js','script.js','app-ads.txt','assets']) {
+for (const file of ['styles.css','theme.js','script.js','app-ads.txt','googlefb5a7dcf0ca8b6ab.html','assets']) {
   cpSync(file,`dist/${file}`,{recursive:true})
 }
 const urls = []
